@@ -8,10 +8,15 @@ packages:
   lr4_hopper_empty_detection: !include packages/litter-robot-4/hopper-empty-detection.yaml
   lr4_smart_detection: !include packages/litter-robot-4/smart-detection.yaml
   lr4_auto_cycle: !include packages/litter-robot-4/auto-cycle.yaml
-  lr4_cat_tracking: !include
-    file: packages/litter-robot-4/cat-tracking.yaml
-    vars:
-      weight_sensor_id: last_cat_weight
+  lr4_cat_tracking: !include packages/litter-robot-4/cat-tracking.yaml
+  lr4_waste_sense:
+    url: https://codeberg.org/Joseph-DiGiovanni/esphome-litter-robot.git
+    ref: LR4/2026.11.0
+    files:
+      - packages/cat-tracker/waste-tracking/default.yaml
+      - packages/waste-sense/default.yaml
+      - packages/waste-sense/cat-tracker.yaml
+      - packages/litter-robot4/waste-sense.yaml
   # Last: custom-status !extends entities the packages above define.
   lr4_custom_status: !include packages/litter-robot-4/custom-status.yaml
 
@@ -26,6 +31,7 @@ esp32:
 substitutions:
   slug: cat-litter-box
   name: Cat Litter Box
+  waste_sense_sensor_id: waste_sense_bme688
 
 external_components:
   source:
@@ -35,3 +41,28 @@ external_components:
 
 logger:
   level: debug
+
+i2c:
+  sda: GPIO13
+  scl: GPIO14
+
+bme68x_bsec2_i2c:
+  id: waste_sense_bme688
+  model: bme688
+  address: 0x77
+
+globals:
+  - id: !extend odor_control_enabled
+    initial_value: "false"
+
+sensor:
+  - platform: bme68x_bsec2
+    bme68x_bsec2_id: waste_sense_bme688
+    iaq_accuracy:
+      name: "IAQ Accuracy"
+      entity_category: diagnostic
+    breath_voc_equivalent:
+      id: voc
+      name: "Breath VOC Equivalent"
+      entity_category: diagnostic
+      disabled_by_default: true

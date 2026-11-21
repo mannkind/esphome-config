@@ -78,9 +78,11 @@ litter box skips these and sets its own `esp32:` block; it needs esp-idf w/
   Tracker resets are now per cat. Home Assistant automations must account for
   renamed Curtain/Weight Detected and Hopper Status entities, and for Bonnet
   now meaning installed (the former Bonnet Removed had opposite polarity).
-  No WasteSense hardware is configured; the 2026.11.0 WasteSense refactor
-  is intentionally not enabled. This release fixes simulated button presses
-  while the control panel is locked.
+  The litter box uses the same pinned release's WasteSense packages and a
+  BME688 on SDA GPIO13, SCL GPIO14, address `0x77`. WasteSense replaces the
+  weight-only visit hook without changing the cat preference IDs. Odor Control
+  starts off on first boot; enable it only after confirming sensor readings
+  and classification. A visit with no detected feces spike is inferred as urine.
 
 ## Secrets
 

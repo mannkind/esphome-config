@@ -1,20 +1,11 @@
 # Vendored from esphome-litter-robot LR4/2026.11.0
 # Commit: 48c9d721f7a5176d03188c515a1c34b58d0f1ea5
 #   packages/cat-tracker/default.yaml
-#   packages/cat-tracker/weight-detection.yaml
 #
 # Local changes from upstream:
-#   - Combined the tracker entities and weight-detection hook into one package.
-#   - Kept weight_sensor_id configurable for the device include.
 #   - Explicit legacy_object_id values preserve the former weight-number
 #     preference keys when importing saved cat weights and visit counts.
 #     Keep cat IDs stable after migration: new preferences are keyed by cat ID.
-#   - Weight-only visits need no WasteSense, waste classification, or odor
-#     control packages; do not include a second visit-recording hook.
-
-substitutions:
-  weight_sensor_id: "last_cat_weight"
-
 cat_tracker:
   id: cat_tracker_hub
   weight_tolerance: 0.6
@@ -91,10 +82,6 @@ sensor:
       id: cat4_visits
       name: "Cat 4 Visits"
       disabled_by_default: true
-  - id: !extend ${weight_sensor_id}
-    on_value:
-      - cat_tracker.record_visit:
-          weight: !lambda "return x;"
 
 button:
   - platform: cat_tracker
