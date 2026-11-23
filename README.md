@@ -83,12 +83,11 @@ litter box skips these and sets its own `esp32:` block; it needs esp-idf w/
   weight-only visit hook without changing the cat preference IDs. Odor Control
   starts off on first boot; enable it only after confirming sensor readings
   and classification. A visit with no detected feces spike is inferred as urine.
-  The local `waste-sense-calibration-reset` package exposes the upstream
-  diagnostic button: it clears the saved BSEC2 calibration and reboots the
-  controller. Use it after replacing the sensor.
-  The `waste-sense-sensors` package exposes the upstream BME688 measurements;
-  the additional entities are disabled by default. Its temperature uses the
-  upstream −2.78 °C offset, which has not been calibrated for this installation.
+  The local `waste-sense-sensors` package exposes the upstream BME688
+  measurements and calibration-reset diagnostic button. The button clears
+  saved BSEC2 calibration and reboots the controller; use it after replacing
+  the sensor. Additional sensor entities are disabled by default. Temperature
+  uses the upstream −2.78 °C offset, not calibrated for this installation.
 
 ## Secrets
 
