@@ -1,0 +1,35 @@
+# Adapted from litter-robot4-waste-sense.yaml, LR4/2026.11.0
+# Commit: 48c9d721f7a5176d03188c515a1c34b58d0f1ea5
+sensor:
+  - platform: bme68x_bsec2
+    bme68x_bsec2_id: waste_sense_bme688
+    temperature:
+      id: temperature
+      name: "Temperature"
+      disabled_by_default: true
+      filters:
+        - offset: -2.78
+    humidity:
+      id: humidity
+      name: "Humidity"
+      disabled_by_default: true
+    iaq:
+      id: indoor_air_quality
+      name: "Indoor Air Quality"
+      disabled_by_default: true
+    iaq_accuracy:
+      name: "IAQ Accuracy"
+      entity_category: diagnostic
+    pressure:
+      id: pressure
+      name: "Pressure"
+      disabled_by_default: true
+    co2_equivalent:
+      id: co2
+      name: "CO2 Equivalent"
+      disabled_by_default: true
+    breath_voc_equivalent:
+      id: voc
+      name: "Breath VOC Equivalent"
+      entity_category: diagnostic
+      disabled_by_default: true

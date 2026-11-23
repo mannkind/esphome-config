@@ -86,6 +86,9 @@ litter box skips these and sets its own `esp32:` block; it needs esp-idf w/
   The local `waste-sense-calibration-reset` package exposes the upstream
   diagnostic button: it clears the saved BSEC2 calibration and reboots the
   controller. Use it after replacing the sensor.
+  The `waste-sense-sensors` package exposes the upstream BME688 measurements;
+  the additional entities are disabled by default. Its temperature uses the
+  upstream −2.78 °C offset, which has not been calibrated for this installation.
 
 ## Secrets
 
