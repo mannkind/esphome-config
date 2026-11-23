@@ -83,6 +83,9 @@ litter box skips these and sets its own `esp32:` block; it needs esp-idf w/
   weight-only visit hook without changing the cat preference IDs. Odor Control
   starts off on first boot; enable it only after confirming sensor readings
   and classification. A visit with no detected feces spike is inferred as urine.
+  The local `waste-sense-calibration-reset` package exposes the upstream
+  diagnostic button: it clears the saved BSEC2 calibration and reboots the
+  controller. Use it after replacing the sensor.
 
 ## Secrets
 

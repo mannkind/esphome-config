@@ -17,6 +17,7 @@ packages:
       - packages/waste-sense/default.yaml
       - packages/waste-sense/cat-tracker.yaml
       - packages/litter-robot4/waste-sense.yaml
+  lr4_waste_sense_calibration_reset: !include packages/litter-robot-4/waste-sense-calibration-reset.yaml
   # Last: custom-status !extends entities the packages above define.
   lr4_custom_status: !include packages/litter-robot-4/custom-status.yaml
 
