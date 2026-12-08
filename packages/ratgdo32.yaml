@@ -1,0 +1,57 @@
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+external_components:
+  - source:
+      type: git
+      url: https://github.com/ratgdo/esphome-ratgdo
+      ref: 04e4ab0e5740d751235979a7717e215026ce4aa6
+    components: [ratgdo]
+
+ratgdo:
+  id: ratgdo32
+  protocol: secplusv2
+  output_gdo_pin: GPIO17
+  input_gdo_pin: GPIO21
+  input_obst_pin: GPIO4
+
+cover:
+  - platform: ratgdo
+    name: Door
+    device_class: garage
+
+light:
+  - platform: ratgdo
+    name: Light
+
+binary_sensor:
+  - platform: ratgdo
+    type: obstruction
+    name: Obstruction
+    device_class: problem
+  - platform: ratgdo
+    type: motion
+    name: Motion
+    device_class: motion
+
+number:
+  - platform: ratgdo
+    type: rolling_code_counter
+    name: Rolling code counter
+    internal: true
+  - platform: ratgdo
+    type: client_id
+    name: Client ID
+    internal: true
+  - platform: ratgdo
+    type: opening_duration
+    name: Opening duration
+    entity_category: config
+    unit_of_measurement: s
+  - platform: ratgdo
+    type: closing_duration
+    name: Closing duration
+    entity_category: config
+    unit_of_measurement: s

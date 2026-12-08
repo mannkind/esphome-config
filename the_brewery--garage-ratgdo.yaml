@@ -1,0 +1,10 @@
+# Confirm the board is a ratgdo32 (not a disco) and the opener uses
+# Security+ 2.0 before flashing.
+packages:
+  ratgdo: !include packages/ratgdo32.yaml
+  global: !include packages/global.yaml
+  wifi: !include packages/wifi.yaml
+
+substitutions:
+  slug: garage-ratgdo
+  name: Garage ratgdo
