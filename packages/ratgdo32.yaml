@@ -16,6 +16,7 @@ ratgdo:
   output_gdo_pin: GPIO17
   input_gdo_pin: GPIO21
   input_obst_pin: GPIO4
+  obst_sleep_low: true
 
 cover:
   - platform: ratgdo
