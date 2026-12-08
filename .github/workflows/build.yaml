@@ -20,7 +20,7 @@ jobs:
           - the_brewery--cat-litter-box.yaml
           - the_brewery--cat-wheel-trainer.yaml
           - the_brewery--fireplace.yaml
-          - the_brewery--garage.yaml
+          - the_brewery--garage-ratgdo.yaml
           - the_brewery--outdoor-patio-outlets.yaml
           - the_brewery--outdoor-patio-shades.yaml
           - the_brewery--rf-proxy.yaml

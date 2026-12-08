@@ -21,7 +21,7 @@ because each has its own credentials.
 | `cat-litter-box`                               | Litter-Robot 4 over UART; external component. Roams: it knows both the brewery and coastal brewhouse WiFi, and lives at the brewery most of the time |
 | `cat-wheel-trainer`                            | Exercise wheel w/ treat dispenser; logic in `packages/cat-wheel/`                                                                                    |
 | `fireplace`                                    | One relay                                                                                                                                            |
-| `garage`                                       | Door controller                                                                                                                                      |
+| `garage-ratgdo`                                | ratgdo32 garage door controller (Security+ 2.0)                                                                                                      |
 | `outdoor-patio-outlets`                        | Outlets w/ energy monitoring                                                                                                                         |
 | `outdoor-patio-shades`                         | Motorized shades                                                                                                                                     |
 | `rf-proxy`                                     | CC1101 at 433.92MHz, rtl_433 decode                                                                                                                  |
@@ -110,7 +110,7 @@ whose options changed under you.
 
 ```
 mise run test:unit                        # compile all 19
-./tests/unit.sh the_brewery--garage.yaml  # or just the one you're working on
+./tests/unit.sh the_brewery--garage-ratgdo.yaml  # compile just the garage controller
 ```
 
 It keeps going after a failure and lists every broken device at the end, so one
