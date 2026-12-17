@@ -1,4 +1,5 @@
 .esphome
+__pycache__/
 secrets.yaml
 venv
 .DS_Store

@@ -1,5 +1,8 @@
-packages:
-  rtl_433: github://juanboro/esphome-rtl_433-decoder/rtl_433.yaml
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [rtl_433]
 
 spi:
   clk_pin: GPIO45
@@ -62,7 +65,4 @@ rtl_433:
           data:
             hostname: !lambda |-
               return App.get_name();
-            message: !lambda |-
-              return std::string(json::build_json([x](JsonObject root) {
-                root.set(x);
-              }));
+            message: !lambda return x;
